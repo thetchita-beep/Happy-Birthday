@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ပျော်ရွှင်စရာ မွေးနေ့လေး ဖြစ်ပါစေ ချစ်သူ ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti for Celebration Burst -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts: Noto Sans Myanmar & Padauk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Fonts & Base Styling */
+        body {
+            font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+            background-color: #1a0b1c;
+            background-image: linear-gradient(135deg, rgba(26, 11, 28, 0.72) 0%, rgba(45, 20, 44, 0.65) 45%, rgba(74, 25, 54, 0.72) 100%), url('photo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff5f7;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        /* Floating Hearts & Sparkles Background */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Gift Box Animations */
+        @keyframes giftFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(-2deg); }
+            75% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 25px rgba(244, 114, 182, 0.4), 0 0 50px rgba(251, 191, 36, 0.2); }
+            50% { box-shadow: 0 0 45px rgba(244, 114, 182, 0.8), 0 0 80px rgba(251, 191, 36, 0.5); }
+        }
+
+        .gift-box-container {
+            animation: giftFloat 3s ease-in-out infinite;
+        }
+
+        .glow-ring {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+
+        /* Candle Flame Animation */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.92; }
+            50% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 1; }
+            75% { transform: scale(1.04, 0.97) rotate(3deg); opacity: 0.95; }
+        }
+
+        .candle-flame {
+            transform-origin: bottom center;
+            animation: flicker 0.6s infinite alternate ease-in-out;
+            transition: all 0.4s ease-out;
+        }
+
+        .candle-flame.extinguished {
+            transform: scale(0) translateY(-10px);
+            opacity: 0;
+            animation: none;
+        }
+
+        /* Smoke rising effect when candle blown out */
+        @keyframes smokeRise {
+            0% { opacity: 0.8; transform: translateY(0) scale(0.5); }
+            50% { opacity: 0.5; transform: translateY(-18px) translateX(6px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-38px) translateX(-4px) scale(1.8); }
+        }
+
+        .smoke-puff {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke-puff.active {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        /* 3D Flip Card Styling */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Smooth Section Transitions */
+        .step-section {
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .step-hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .step-visible {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(24, 10, 26, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Text shadow for readability over photo background */
+        .photo-text-shadow {
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a0b1c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #be185d;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-8">
+
+    <!-- Floating Particles Container -->
+    <div id="particles-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Hidden File Input for Swapping Background Photo Locally -->
+    <input type="file" id="bg-photo-input" accept="image/*" class="hidden" onchange="handleBgPhotoUpload(event)">
+
+    <!-- Top Floating Controls (Change Photo, Music Toggle & Personalize Name) -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="change-bg-btn" onclick="document.getElementById('bg-photo-input').click()" title="နောက်ခံပုံပြောင်းရန်"
+            class="glass-card px-3 py-2 rounded-full text-xs sm:text-sm text-rose-200 hover:bg-white/15 transition flex items-center gap-1.5 shadow-lg">
+            <span>🖼️</span>
+            <span class="hidden sm:inline">နောက်ခံပုံပြောင်းရန်</span>
+        </button>
+
+        <button id="edit-name-btn" onclick="openNameModal()" title="နာမည်ပြင်ရန်"
+            class="glass-card px-3 py-2 rounded-full text-xs sm:text-sm text-pink-200 hover:bg-white/15 transition flex items-center gap-1.5 shadow-lg">
+            <span>✏️</span>
+            <span class="hidden sm:inline">နာမည်ပြင်ရန်</span>
+        </button>
+
+        <button id="music-toggle-btn" onclick="toggleMusic()" title="သီချင်းဖွင့်/ပိတ်"
+            class="glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm text-amber-200 hover:bg-white/15 transition flex items-center gap-1.5 shadow-lg">
+            <span id="music-icon">🔇</span>
+            <span id="music-label">သီချင်းဖွင့်ရန်</span>
+        </button>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10 w-full max-w-lg mx-auto flex flex-col items-center justify-center">
+
+        <!-- ========================================== -->
+        <!-- STEP 1: SEALED GIFT BOX / ENVELOPE SCREEN  -->
+        <!-- ========================================== -->
+        <section id="step-1" class="step-section step-visible flex-col items-center text-center w-full py-6">
+            <div class="mb-4 inline-block px-4 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-pink-400/40 text-pink-200 text-xs sm:text-sm tracking-wide shadow-md">
+                ✨ အထူးလက်ဆောင်လေး တစ်ခုရောက်နေပါတယ် ✨
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-100 to-rose-200 leading-relaxed mb-2 drop-shadow-md">
+                <span class="target-name">သည်းတုန်းလေး</span> အတွက်<br>မွေးနေ့ Surprise လေး...
+            </h1>
+
+            <p class="text-white/95 text-sm sm:text-base mb-8 max-w-xs leading-relaxed photo-text-shadow">
+                ဒီနေ့လေးက ကမ္ဘာပေါ်မှာ အထူးခြားဆုံး လူသားလေး မွေးဖွားလာတဲ့ နေ့လေးပါ ❤️
+            </p>
+
+            <!-- Interactive Glowing SVG Gift Box -->
+            <div onclick="openGiftBox()" class="gift-box-container cursor-pointer group relative mb-8">
+                <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-tr from-rose-500/30 to-amber-400/30 flex items-center justify-center glow-ring transition-transform duration-300 group-hover:scale-105">
+                    <!-- Custom Cute Gift Box SVG -->
+                    <svg class="w-32 h-32 sm:w-36 sm:h-36 drop-shadow-2xl" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Box Base -->
+                        <rect x="25" y="60" width="90" height="65" rx="10" fill="url(#boxGrad)"/>
+                        <!-- Vertical Ribbon -->
+                        <rect x="61" y="60" width="18" height="65" fill="#FBBF24"/>
+                        <!-- Box Lid -->
+                        <rect x="18" y="42" width="104" height="22" rx="7" fill="url(#lidGrad)"/>
+                        <!-- Lid Ribbon -->
+                        <rect x="61" y="42" width="18" height="22" fill="#F59E0B"/>
+                        <!-- Bow Left -->
+                        <path d="M70 42C55 42 38 35 42 22C46 10 64 24 70 42Z" fill="#FBBF24"/>
+                        <!-- Bow Right -->
+                        <path d="M70 42C85 42 102 35 98 22C94 10 76 24 70 42Z" fill="#FBBF24"/>
+                        <!-- Bow Center Knot -->
+                        <circle cx="70" cy="40" r="7" fill="#FDE68A"/>
+                        <!-- Sparkles around gift -->
+                        <path d="M22 25L24 30L29 32L24 34L22 39L20 34L15 32L20 30L22 25Z" fill="#FDE047"/>
+                        <path d="M118 22L119.5 26L123.5 27.5L119.5 29L118 33L116.5 29L112.5 27.5L116.5 26L118 22Z" fill="#F9A8D4"/>
+                        <defs>
+                            <linearGradient id="boxGrad" x1="25" y1="60" x2="115" y2="125" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#F43F5E"/>
+                                <stop offset="1" stop-color="#9F1239"/>
+                            </linearGradient>
+                            <linearGradient id="lidGrad" x1="18" y1="42" x2="122" y2="64" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FB7185"/>
+                                <stop offset="1" stop-color="#E11D48"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+
+            <button onclick="openGiftBox()"
+                class="px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-semibold text-base sm:text-lg shadow-xl shadow-rose-500/30 hover:shadow-rose-500/50 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex items-center gap-2">
+                <span>မွေးနေ့လက်ဆောင် ဖွင့်ကြည့်ရန် 🎁</span>
+            </button>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STEP 2: INTERACTIVE CAKE & CANDLE BLOWING  -->
+        <!-- ========================================== -->
+        <section id="step-2" class="step-section step-hidden flex-col items-center text-center w-full py-4">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 w-full flex flex-col items-center">
+                <span class="px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs sm:text-sm mb-3">
+                    ✨ ဆုတောင်းလေး တစ်ခုတောင်းလိုက်ပါ ✨
+                </span>
+
+                <h2 id="cake-title" class="text-xl sm:text-2xl font-bold text-pink-100 leading-relaxed mb-2">
+                    မျက်လုံးလေးမှိတ်ပြီး ဆုတောင်းပြီးရင်<br>ဖယောင်းတိုင်လေး မှုတ်လိုက်နော် 🎂
+                </h2>
+
+                <p id="cake-subtitle" class="text-xs sm:text-sm text-pink-200/75 mb-6">
+                    (ကိတ်မုန့်လေးကို နှိပ်ပြီး မှုတ်လို့ရသလို အောက်ကခလုတ်ကိုလည်း နှိပ်နိုင်ပါတယ်)
+                </p>
+
+                <!-- Interactive Birthday Cake SVG -->
+                <div onclick="blowCandles()" class="cursor-pointer relative my-2 select-none group">
+                    <svg class="w-64 h-60 sm:w-72 sm:h-64 mx-auto drop-shadow-2xl" viewBox="0 0 260 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Plate -->
+                        <ellipse cx="130" cy="205" rx="108" ry="16" fill="#FCE7F3" fill-opacity="0.9"/>
+                        <ellipse cx="130" cy="202" rx="92" ry="11" fill="#FBCFE8"/>
+
+                        <!-- Bottom Cake Tier -->
+                        <rect x="45" y="142" width="170" height="58" rx="14" fill="url(#cakeBottom)"/>
+                        <!-- Bottom Tier Frosting Drips -->
+                        <path d="M45 154C45 146 53 142 62 142H198C207 142 215 146 215 154V162C215 167 208 169 205 164C202 159 195 159 192 165C189 171 180 171 177 164C174 157 165 157 162 165C159 173 149 173 146 164C143 156 134 156 130 165C126 174 117 174 114 164C111 156 102 156 98 165C94 173 85 173 82 164C79 157 70 157 67 164C64 170 55 169 52 163C49 158 45 160 45 162V154Z" fill="#FFF1F2"/>
+
+                        <!-- Decorative Hearts on Bottom Tier -->
+                        <circle cx="80" cy="183" r="4" fill="#FDE047"/>
+                        <circle cx="130" cy="183" r="4" fill="#FDE047"/>
+                        <circle cx="180" cy="183" r="4" fill="#FDE047"/>
+
+                        <!-- Top Cake Tier -->
+                        <rect x="68" y="92" width="124" height="52" rx="12" fill="url(#cakeTop)"/>
+                        <!-- Top Tier Frosting -->
+                        <path d="M68 102C68 95 75 92 82 92H178C185 92 192 95 192 102V108C192 113 186 114 183 110C180 105 173 105 170 111C167 117 159 117 156 110C153 104 145 104 142 111C139 118 131 118 128 110C125 104 117 104 114 111C111 117 103 117 100 110C97 104 89 104 86 110C83 115 76 114 73 109C70 105 68 107 68 108V102Z" fill="#FFE4E6"/>
+
+                        <!-- Candle 1 (Left) -->
+                        <rect x="92" y="56" width="10" height="36" rx="4" fill="url(#candleStripe1)"/>
+                        <line x1="97" y1="50" x2="97" y2="56" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Flame 1 -->
+                        <g class="candle-flame" id="flame-1">
+                            <ellipse cx="97" cy="40" rx="8" ry="13" fill="#F59E0B" fill-opacity="0.35"/>
+                            <path d="M97 29C97 29 104 37 104 42C104 46.5 100.8 49 97 49C93.2 49 90 46.5 90 42C90 37 97 29 97 29Z" fill="#FBBF24"/>
+                            <path d="M97 34C97 34 101 39 101 42.5C101 45 99.2 46.5 97 46.5C94.8 46.5 93 45 93 42.5C93 39 97 34 97 34Z" fill="#FEF08A"/>
+                        </g>
+                        <!-- Smoke 1 -->
+                        <circle id="smoke-1" class="smoke-puff" cx="97" cy="42" r="6" fill="#E5E7EB"/>
+
+                        <!-- Candle 2 (Center) -->
+                        <rect x="125" y="50" width="10" height="42" rx="4" fill="url(#candleStripe2)"/>
+                        <line x1="130" y1="44" x2="130" y2="50" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Flame 2 -->
+                        <g class="candle-flame" id="flame-2">
+                            <ellipse cx="130" cy="33" rx="9" ry="14" fill="#F59E0B" fill-opacity="0.4"/>
+                            <path d="M130 21C130 21 138 30 138 35.5C138 40.5 134.4 43 130 43C125.6 43 122 40.5 122 35.5C122 30 130 21 130 21Z" fill="#FBBF24"/>
+                            <path d="M130 27C130 27 134.5 32.5 134.5 36C134.5 38.8 132.5 40.5 130 40.5C127.5 40.5 125.5 38.8 125.5 36C125.5 32.5 130 27 130 27Z" fill="#FEF08A"/>
+                        </g>
+                        <!-- Smoke 2 -->
+                        <circle id="smoke-2" class="smoke-puff" cx="130" cy="36" r="7" fill="#E5E7EB"/>
+
+                        <!-- Candle 3 (Right) -->
+                        <rect x="158" y="56" width="10" height="36" rx="4" fill="url(#candleStripe1)"/>
+                        <line x1="163" y1="50" x2="163" y2="56" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Flame 3 -->
+                        <g class="candle-flame" id="flame-3">
+                            <ellipse cx="163" cy="40" rx="8" ry="13" fill="#F59E0B" fill-opacity="0.35"/>
+                            <path d="M163 29C163 29 170 37 170 42C170 46.5 166.8 49 163 49C159.2 49 156 46.5 156 42C156 37 163 29 163 29Z" fill="#FBBF24"/>
+                            <path d="M163 34C163 34 167 39 167 42.5C167 45 165.2 46.5 163 46.5C160.8 46.5 159 45 159 42.5C159 39 163 34 163 34Z" fill="#FEF08A"/>
+                        </g>
+                        <!-- Smoke 3 -->
+                        <circle id="smoke-3" class="smoke-puff" cx="163" cy="42" r="6" fill="#E5E7EB"/>
+
+                        <defs>
+                            <linearGradient id="cakeBottom" x1="45" y1="142" x2="215" y2="200" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FB7185"/>
+                                <stop offset="1" stop-color="#BE123C"/>
+                            </linearGradient>
+                            <linearGradient id="cakeTop" x1="68" y1="92" x2="192" y2="144" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#F472B6"/>
+                                <stop offset="1" stop-color="#DB2777"/>
+                            </linearGradient>
+                            <linearGradient id="candleStripe1" x1="0" y1="0" x2="0" y2="1">
+                                <stop stop-color="#FDE68A"/>
+                                <stop offset="1" stop-color="#F59E0B"/>
+                            </linearGradient>
+                            <linearGradient id="candleStripe2" x1="0" y1="0" x2="0" y2="1">
+                                <stop stop-color="#BAE6FD"/>
+                                <stop offset="1" stop-color="#38BDF8"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <button id="blow-btn" onclick="blowCandles()"
+                    class="mt-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 text-slate-950 font-bold text-base sm:text-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+                    ဖယောင်းတိုင် မှုတ်မယ် 🎂
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STEP 3 & 4: BIRTHDAY WISHES & FLIP CARDS   -->
+        <!-- ========================================== -->
+        <section id="step-3" class="step-section step-hidden flex-col items-center w-full space-y-6 pb-10">
+
+            <!-- Main Love Letter & Birthday Wish Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 w-full relative overflow-hidden">
+                <!-- Decorative Top Corner Glow -->
+                <div class="absolute -top-12 -right-12 w-36 h-36 bg-pink-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-amber-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="text-center mb-5">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400 text-2xl shadow-lg mb-3">
+                        💌
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-200 to-rose-300 leading-snug">
+                        ပျော်ရွှင်စရာ မွေးနေ့လေး ဖြစ်ပါစေ <span class="target-name">သည်းတုန်းလေး</span> ❤️
+                    </h2>
+                    <p class="text-xs text-pink-200/70 mt-1">Happy Birthday, My Favorite Person</p>
+                </div>
+
+                <!-- Heartfelt Burmese Message -->
+                <div class="space-y-4 text-sm sm:text-base text-pink-50/95 leading-loose bg-white/5 rounded-2xl p-5 border border-white/10">
+                    <p>
+                        ချစ်ရတဲ့ <span class="font-semibold text-amber-300 target-name">သည်းတုန်းလေး</span> ရေ...
+                    </p>
+                    <p>
+                        ဒီနေ့ကျရောက်တဲ့ မွေးနေ့လေးကစပြီး နောင်နှစ်ပေါင်းများစွာတိုင်အောင် စိတ်ချမ်းသာ ကိုယ်ကျန်းမာနဲ့ လိုအင်ဆန္ဒတွေ အားလုံး ပြည့်ဝပါစေလို့ ဆုတောင်းပေးပါတယ်။
+                    </p>
+                    <p>
+                        အလုပ်အကိုင်တွေ အဆင်ပြေအောင်မြင်ပြီး ဘဝခရီးလမ်းတစ်လျှောက်လုံးမှာ အခက်အခဲမရှိ အေးချမ်းပျော်ရွှင်ရပါစေ။ အမြဲတမ်း ဂရုစိုက်ပေးလို့၊ နားလည်ပေးလို့၊ ဘေးနားမှာ အမြဲရှိနေပေးလို့လည်း ကျေးဇူးအများကြီး တင်ပါတယ်နော်။
+                    </p>
+                    <p class="text-pink-200 font-medium pt-1">
+                        နောက်နှစ်မွေးနေ့တွေ အများကြီးကိုလည်း အခုလိုပဲ အတူတူ ဖြတ်သန်းသွားကြမယ်နော်... အရမ်းချစ်တယ် ❤️
+                    </p>
+                </div>
+
+                <!-- Signature -->
+                <div class="mt-5 flex items-center justify-between text-xs sm:text-sm text-amber-200/90 px-2">
+                    <span>With all my love 💕</span>
+                    <span class="font-semibold">မင်းရဲ့ ချစ်သူလေး ✨</span>
+                </div>
+            </div>
+
+            <!-- STEP 4: INTERACTIVE FLIP CARDS ("Reasons I Love You" / Sweet Coupons) -->
+            <div class="w-full space-y-3">
+                <div class="text-center glass-card rounded-2xl py-3 px-4">
+                    <h3 class="text-lg sm:text-xl font-bold text-amber-200">
+                        ချစ်ရတဲ့ အကြောင်းပြချက်လေးတွေ 💖
+                    </h3>
+                    <p class="text-xs text-pink-200/85 mt-0.5">
+                        ကတ်လေးတွေကို တစ်ခုချင်းစီ နှိပ်ကြည့်ပါဦးနော် 👇
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Flip Card 1 -->
+                    <div onclick="toggleFlip(this)" class="flip-card perspective-1000 h-36 cursor-pointer">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card p-4 flex flex-col items-center justify-center text-center border border-pink-400/30 hover:border-pink-300/60 transition">
+                                <span class="text-2xl mb-1.5">🥰</span>
+                                <p class="font-semibold text-pink-100 text-sm sm:text-base">အမြဲတမ်း ဂရုစိုက်ပေးလို့</p>
+                                <span class="text-[11px] text-amber-300/80 mt-2">နှိပ်ပြီး ဖတ်ကြည့်ရန် ✨</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-rose-600/90 to-pink-700/90 p-4 flex flex-col items-center justify-center text-center border border-amber-300/40 shadow-lg">
+                                <p class="text-xs sm:text-sm text-white leading-relaxed">
+                                    အသေးစိတ်လေးတွေကအစ မမေ့မလျော့ ဂရုစိုက်ပေးတတ်လို့ အမြဲတမ်း နွေးထွေးလုံခြုံရပါတယ် ❤️
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flip Card 2 -->
+                    <div onclick="toggleFlip(this)" class="flip-card perspective-1000 h-36 cursor-pointer">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card p-4 flex flex-col items-center justify-center text-center border border-pink-400/30 hover:border-pink-300/60 transition">
+                                <span class="text-2xl mb-1.5">🤝</span>
+                                <p class="font-semibold text-pink-100 text-sm sm:text-base">ဘေးနားမှာ အမြဲရှိပေးလို့</p>
+                                <span class="text-[11px] text-amber-300/80 mt-2">နှိပ်ပြီး ဖတ်ကြည့်ရန် ✨</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-amber-600/90 to-rose-700/90 p-4 flex flex-col items-center justify-center text-center border border-amber-300/40 shadow-lg">
+                                <p class="text-xs sm:text-sm text-white leading-relaxed">
+                                    ပျော်ရွှင်ချိန်ရော ဝမ်းနည်းအားငယ်ချိန်မှာပါ မခွဲမခွာ အမြဲတမ်း အတူမရှိပေးနိုင်ပေမယ့် သစ္စာရှိရှိချစ်ပေးတဲ့ တစ်ဦးတည်းသောသူ ဖြစ်နေလို့ပါ 💕
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flip Card 3 -->
+                    <div onclick="toggleFlip(this)" class="flip-card perspective-1000 h-36 cursor-pointer">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card p-4 flex flex-col items-center justify-center text-center border border-pink-400/30 hover:border-pink-300/60 transition">
+                                <span class="text-2xl mb-1.5">😊</span>
+                                <p class="font-semibold text-pink-100 text-sm sm:text-base">အပြုံးလေးတွေက ပျော်ရွှင်စေလို့</p>
+                                <span class="text-[11px] text-amber-300/80 mt-2">နှိပ်ပြီး ဖတ်ကြည့်ရန် ✨</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-pink-600/90 to-purple-700/90 p-4 flex flex-col items-center justify-center text-center border border-amber-300/40 shadow-lg">
+                                <p class="text-xs sm:text-sm text-white leading-relaxed">
+                                    မင်းရဲ့ အပြုံးလေးတစ်ချက် မြင်လိုက်ရုံနဲ့ တစ်နေ့တာ ပင်ပန်းသမျှတွေ အကုန်ပျောက်သွားစေလို့ပါ ✨
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flip Card 4 (Birthday Coupon) -->
+                    <div onclick="toggleFlip(this)" class="flip-card perspective-1000 h-36 cursor-pointer">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card p-4 flex flex-col items-center justify-center text-center border border-amber-400/40 hover:border-amber-300/70 transition">
+                                <span class="text-2xl mb-1.5">🎟️</span>
+                                <p class="font-semibold text-amber-200 text-sm sm:text-base">မွေးနေ့ အထူးကူပွန်လေး</p>
+                                <span class="text-[11px] text-pink-200/80 mt-2">နှိပ်ပြီး ဖွင့်ကြည့်ရန် 🎁</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-rose-500/95 to-amber-500/95 p-4 flex flex-col items-center justify-center text-center border border-white/50 shadow-lg">
+                                <p class="text-xs sm:text-sm text-white font-medium leading-relaxed">
+                                    🎉 ဒီကူပွန်လေးနဲ့ မွေးနေ့ရှင်ကို အာဘွားပေးပါမယ် + ဖြစ်ချင်တာတစ်ခု လိုက်လျောပေးမယ်နော်! 😘
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Replay & Celebrate More Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button onclick="triggerConfettiBurst()"
+                    class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs sm:text-sm font-medium shadow-md hover:shadow-lg active:scale-95 transition">
+                    🎉 Confetti ထပ်ဖောက်မယ်
+                </button>
+                <button onclick="resetSurprise()"
+                    class="px-5 py-2.5 rounded-full glass-card text-pink-200 text-xs sm:text-sm hover:bg-white/15 active:scale-95 transition">
+                    🔄 အစကနေ ပြန်ကြည့်မယ်
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- CUSTOM MODAL FOR EDITING BOYFRIEND'S NAME  -->
+    <!-- ========================================== -->
+    <div id="name-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm px-4">
+        <div class="glass-card rounded-2xl p-6 w-full max-w-sm text-center border border-pink-400/30">
+            <h3 class="text-lg font-bold text-amber-200 mb-2">ချစ်သူရဲ့ နာမည် (သို့) ခေါ်နေကျနာမည်</h3>
+            <p class="text-xs text-pink-200/80 mb-4">ဥပမာ - သည်းတုန်းလေး၊ မောင်၊ ချစ်သူ၊ သဲလေး</p>
+            <input id="name-input" type="text" maxlength="20" placeholder="သည်းတုန်းလေး"
+                class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-pink-300/30 text-white placeholder-pink-200/40 focus:outline-none focus:border-amber-300 text-center mb-4">
+            <div class="flex gap-2 justify-center">
+                <button onclick="closeNameModal()"
+                    class="px-4 py-2 rounded-xl bg-white/10 text-pink-200 text-sm hover:bg-white/20 transition">
+                    မလုပ်တော့ပါ
+                </button>
+                <button onclick="saveCustomName()"
+                    class="px-5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-semibold text-sm shadow-md hover:opacity-95 transition">
+                    သိမ်းမည် ❤️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. FLOATING HEARTS & SPARKLES GENERATOR
+        // ==========================================
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-container');
+            const symbols = ['❤️', '💖', '✨', '💕', '🌸', '💛'];
+            const particleCount = 22;
+
+            for (let i = 0; i < particleCount; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-particle';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 14 + 12) + 'px';
+                el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 12) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // ==========================================
+        // 2. WEB AUDIO API HAPPY BIRTHDAY SYNTHESIZER
+        // ==========================================
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimeout = null;
+
+        // Happy Birthday melody notes (frequency in Hz, duration in beats)
+        const happyBirthdayNotes = [
+            { freq: 261.63, dur: 0.75 }, { freq: 261.63, dur: 0.25 }, { freq: 293.66, dur: 1 }, { freq: 261.63, dur: 1 }, { freq: 349.23, dur: 1 }, { freq: 329.63, dur: 2 },
+            { freq: 261.63, dur: 0.75 }, { freq: 261.63, dur: 0.25 }, { freq: 293.66, dur: 1 }, { freq: 261.63, dur: 1 }, { freq: 392.00, dur: 1 }, { freq: 349.23, dur: 2 },
+            { freq: 261.63, dur: 0.75 }, { freq: 261.63, dur: 0.25 }, { freq: 523.25, dur: 1 }, { freq: 440.00, dur: 1 }, { freq: 349.23, dur: 1 }, { freq: 329.63, dur: 1 }, { freq: 293.66, dur: 2 },
+            { freq: 466.16, dur: 0.75 }, { freq: 466.16, dur: 0.25 }, { freq: 440.00, dur: 1 }, { freq: 349.23, dur: 1 }, { freq: 392.00, dur: 1 }, { freq: 349.23, dur: 2.2 }
+        ];
+
+        let noteIndex = 0;
+
+        function playNote(freq, durationSec) {
+            if (!audioCtx || !isMusicPlaying) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                // Soft music-box / bell-like tone
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.04);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + durationSec * 0.95);
+
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + durationSec);
+            } catch (e) {
+                console.warn('Audio playback skipped:', e);
+            }
+        }
+
+        function scheduleNextNote() {
+            if (!isMusicPlaying) return;
+            const current = happyBirthdayNotes[noteIndex];
+            const tempo = 0.42; // seconds per beat
+            const durationSec = current.dur * tempo;
+
+            playNote(current.freq, durationSec);
+
+            noteIndex = (noteIndex + 1) % happyBirthdayNotes.length;
+            const pauseBetweenLoops = noteIndex === 0 ? 1200 : 0;
+
+            melodyTimeout = setTimeout(scheduleNextNote, durationSec * 1000 + pauseBetweenLoops);
+        }
+
+        function startMusic() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                updateMusicUI();
+                scheduleNextNote();
+            }
+        }
+
+        function stopMusic() {
+            isMusicPlaying = false;
+            clearTimeout(melodyTimeout);
+            updateMusicUI();
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function updateMusicUI() {
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+            if (isMusicPlaying) {
+                icon.textContent = '🎵';
+                label.textContent = 'သီချင်းဖွင့်ထားသည်';
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'သီချင်းဖွင့်ရန်';
+            }
+        }
+
+        // Play soft chime sound effect for interactions
+        function playSparkleChime() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const freqs = [523.25, 659.25, 783.99, 1046.50];
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, audioCtx.currentTime + idx * 0.07);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime + idx * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.07 + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + idx * 0.07);
+                    osc.stop(audioCtx.currentTime + idx * 0.07 + 0.42);
+                });
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 3. MULTI-STEP SURPRISE NAVIGATION FLOW
+        // ==========================================
+        let candlesBlown = false;
+
+        function switchStep(fromId, toId) {
+            const fromEl = document.getElementById(fromId);
+            const toEl = document.getElementById(toId);
+
+            fromEl.style.opacity = '0';
+            fromEl.style.transform = 'translateY(-15px)';
+
+            setTimeout(() => {
+                fromEl.classList.remove('step-visible');
+                fromEl.classList.add('step-hidden');
+
+                toEl.classList.remove('step-hidden');
+                toEl.classList.add('step-visible');
+                // Trigger reflow for smooth transition
+                void toEl.offsetWidth;
+                toEl.style.opacity = '1';
+                toEl.style.transform = 'translateY(0)';
+            }, 350);
+        }
+
+        function openGiftBox() {
+            startMusic(); // Automatically start romantic Happy Birthday melody on user tap
+            playSparkleChime();
+            switchStep('step-1', 'step-2');
+        }
+
+        function blowCandles() {
+            if (candlesBlown) return;
+            candlesBlown = true;
+
+            // Extinguish all 3 flames
+            for (let i = 1; i <= 3; i++) {
+                const flame = document.getElementById(`flame-${i}`);
+                const smoke = document.getElementById(`smoke-${i}`);
+                if (flame) flame.classList.add('extinguished');
+                if (smoke) smoke.classList.add('active');
+            }
+
+            // Update cake text & button
+            const blowBtn = document.getElementById('blow-btn');
+            const cakeTitle = document.getElementById('cake-title');
+            const cakeSubtitle = document.getElementById('cake-subtitle');
+
+            blowBtn.disabled = true;
+            blowBtn.textContent = 'ဆုတောင်းလေး ပြည့်ပါစေ ✨';
+            cakeTitle.innerHTML = 'Yay! ဆုတောင်းလေးတွေ အားလုံး<br>အမြန်ဆုံး ပြည့်ဝပါစေနော် 🎉';
+            cakeSubtitle.textContent = 'မွေးနေ့ဆုတောင်းကတ်လေး ဖွင့်ပေးနေပါပြီ...';
+
+            playSparkleChime();
+            triggerConfettiBurst();
+
+            // Transition smoothly to the Birthday Wishes & Flip Cards screen
+            setTimeout(() => {
+                switchStep('step-2', 'step-3');
+                setTimeout(triggerConfettiBurst, 500);
+            }, 2100);
+        }
+
+        function triggerConfettiBurst() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 75,
+                    origin: { y: 0.65 },
+                    colors: ['#fb7185', '#f43f5e', '#fbbf24', '#fde047', '#f472b6']
+                });
+            }
+        }
+
+        function toggleFlip(cardElement) {
+            cardElement.classList.toggle('flipped');
+            playSparkleChime();
+        }
+
+        function resetSurprise() {
+            candlesBlown = false;
+            for (let i = 1; i <= 3; i++) {
+                const flame = document.getElementById(`flame-${i}`);
+                const smoke = document.getElementById(`smoke-${i}`);
+                if (flame) flame.classList.remove('extinguished');
+                if (smoke) smoke.classList.remove('active');
+            }
+
+            const blowBtn = document.getElementById('blow-btn');
+            blowBtn.disabled = false;
+            blowBtn.textContent = 'ဖယောင်းတိုင် မှုတ်မယ် 🎂';
+
+            document.getElementById('cake-title').innerHTML = 'မျက်လုံးလေးမှိတ်ပြီး ဆုတောင်းပြီးရင်<br>ဖယောင်းတိုင်လေး မှုတ်လိုက်နော် 🎂';
+            document.getElementById('cake-subtitle').textContent = '(ကိတ်မုန့်လေးကို နှိပ်ပြီး မှုတ်လို့ရသလို အောက်ကခလုတ်ကိုလည်း နှိပ်နိုင်ပါတယ်)';
+
+            // Unflip all cards
+            document.querySelectorAll('.flip-card').forEach(card => card.classList.remove('flipped'));
+
+            switchStep('step-3', 'step-1');
+        }
+
+        // ==========================================
+        // 4. PERSONALIZE BOYFRIEND'S NAME MODAL
+        // ==========================================
+        function openNameModal() {
+            const modal = document.getElementById('name-modal');
+            const input = document.getElementById('name-input');
+            const currentName = document.querySelector('.target-name').textContent;
+            input.value = currentName;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            input.focus();
+        }
+
+        function closeNameModal() {
+            const modal = document.getElementById('name-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCustomName() {
+            const input = document.getElementById('name-input');
+            const newName = input.value.trim() || 'သည်းတုန်းလေး';
+            document.querySelectorAll('.target-name').forEach(el => {
+                el.textContent = newName;
+            });
+            // Also update URL hash so you can share the link with his name already set!
+            try {
+                window.history.replaceState(null, '', '#name=' + encodeURIComponent(newName));
+            } catch (e) {}
+            closeNameModal();
+        }
+
+        // Load custom name from URL hash if present (e.g., index.html#name=မောင်)
+        function loadNameFromUrl() {
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#name=')) {
+                const decoded = decodeURIComponent(hash.replace('#name=', '')).trim();
+                if (decoded) {
+                    document.querySelectorAll('.target-name').forEach(el => {
+                        el.textContent = decoded;
+                    });
+                }
+            }
+        }
+
+        // ==========================================
+        // 5. LOCAL BACKGROUND PHOTO UPLOAD HANDLER
+        // ==========================================
+        function handleBgPhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                document.body.style.backgroundImage = `linear-gradient(135deg, rgba(26, 11, 28, 0.72) 0%, rgba(45, 20, 44, 0.65) 45%, rgba(74, 25, 54, 0.72) 100%), url('${dataUrl}')`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Initialize on window load
+        window.onload = function () {
+            createFloatingParticles();
+            loadNameFromUrl();
+        };
+    </script>
+</body>
+</html>
